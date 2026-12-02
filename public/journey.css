@@ -157,3 +157,14 @@
 }
 @media (prefers-reduced-motion:reduce) { .scene-beat { transition:none !important; } }
 
+
+.value-up-card { margin:32px 0 0; padding:28px 30px; background:#e8efe0; border-left:6px solid var(--blue); color:var(--ink); }
+.value-up-card h3 { margin:10px 0 12px; font:normal clamp(27px,3vw,42px)/1.12 Georgia,serif; color:var(--ink); }
+.value-up-card p { max-width:70ch; }
+.value-up-steps { display:grid; gap:12px; margin:22px 0; padding-left:24px; }
+.value-up-steps li { padding-left:6px; font-size:16px; line-height:1.55; }
+.value-up-note { padding-top:16px; border-top:1px solid #203e6044; margin-bottom:0; }
+@media (max-width:600px) {
+ .value-up-card { padding:22px 20px; }
+ .value-up-steps li { font-size:15px; }
+}
