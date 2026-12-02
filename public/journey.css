@@ -178,9 +178,32 @@
 .value-product-card:hover { transform:translateY(-4px); box-shadow:5px 7px 0 #203e6016; }
 .value-product-art { position:relative; height:170px; display:grid; place-items:center; padding:12px 12px 5px; background:linear-gradient(145deg,#f9f7ee,#eef2e4); overflow:hidden; }
 .value-product-art img { display:block; max-width:92%; width:auto; height:150px; object-fit:contain; filter:drop-shadow(5px 8px 5px #172f2830); }
-.value-save-badge { position:absolute; top:10px; left:10px; display:grid; place-items:center; width:59px; height:59px; padding:7px; background:var(--pink); color:var(--blue); border-radius:50%; transform:rotate(-8deg); font:bold 10px/.95 Arial,sans-serif; text-align:center; letter-spacing:.04em; }
-.value-save-badge strong { display:block; font-size:15px; letter-spacing:-.03em; }
-.value-price-badge { background:var(--orange); }
+/* Match the savings sticker on Cascadia's four-across December flyer cards. */
+.value-product-art { container-type: inline-size; }
+.value-save-badge {
+  position: absolute;
+  inset: 8px auto auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(110px, 34cqi);
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 50%;
+  background: #ee312b;
+  color: #fff;
+  container-type: inline-size;
+  font: 700 1rem/1 'Cascadia Foco', sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.value-save-badge > span { font-size: 25cqi; }
+.value-save-badge strong { font-size: 44cqi; letter-spacing: -.04em; }
+.value-save-badge strong:has(sup) { font-size: 36cqi; }
+.value-save-badge sup { font-size: .55em; line-height: 0; vertical-align: super; }
 .value-product-copy { display:grid; gap:3px; padding:12px 13px 14px; }
 .value-product-copy strong { font:600 14px/1.2 Arial,sans-serif; }
 .value-product-copy small { font:12px/1.2 'Courier New',monospace; opacity:.78; }
