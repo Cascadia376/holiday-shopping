@@ -835,6 +835,18 @@
     <section class="departure-story" id="home-happy" aria-labelledby="home-title"><div class="home-scene"><div class="home-message"><span class="eyebrow">THE LAST STOP / MADE A LITTLE EASIER</span><h2 id="home-title">You’re sending<br><em>them home.</em></h2><p>A useful question.<br>A couple of thoughtful options.<br>A small finishing touch.</p><p>When you offer the right bottle and a gift bag, you save them one more errand.</p><p class="home-signoff">That's the part they'll remember.</p><a class="practice-link" href="#quick-check">Try the three-question check ↓</a></div><div class="home-art"><div class="home-door" aria-hidden="true"></div><span class="home-halo" aria-hidden="true"></span><img src="/art/guest-ready.webp" width="1024" height="1536" alt="Our guest looks relaxed, with her phone put away and a finished pink gift bag." loading="lazy"></div><div class="home-receipt" aria-hidden="true"><span>THE LAST STOP</span><p>A thoughtful gift<i></i></p><p>A bag, sorted<i></i></p><p>Finally. Go home.<i></i></p><strong>You’re all set.</strong></div></div></section>
 
     <section class="practice-section final-check" id="quick-check" aria-labelledby="check-title"><span class="eyebrow">A QUICK PRACTICE / THREE THINGS TO TAKE TO THE FLOOR</span><h2 id="check-title">Your next guest.<br><em>You’ve got this.</em></h2>
+      <div class="checkin-card" id="training-checkin">
+        <span class="eyebrow">TRAINING CHECK-IN</span>
+        <h3>Save your completion</h3>
+        <p>Enter your name, email, and store before checking your answers. Your completion will be matched to the store roster when it is added.</p>
+        <form id="completion-checkin">
+          <label>Name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Store<select name="store" required><option value="">Select your store</option><option>Allandale</option><option>Crown Isle / Courtenay</option><option>Quadra Village</option><option>Eagle Creek</option><option>Uptown</option><option>Langford</option><option>Port Alberni</option><option>Hatley Park</option><option>Caddy Bay</option><option>Nanoose</option><option>Parksville</option><option>Royal Bay</option></select></label>
+          <button class="check-submit" type="submit">Save my check-in</button>
+        </form>
+        <div class="checkin-result" aria-live="polite"></div>
+      </div>
       <form id="learning-check">
         <fieldset><legend>1. “I need a red for my boss. Around $30.” What would help you choose?</legend><label><input type="radio" name="gift" value="ask" required> Ask whether they know a wine their boss enjoys, then find two options in range.</label><label><input type="radio" name="gift" value="premium"> Lead with the gift box closest to $30 and explain the presentation.</label></fieldset>
         <fieldset><legend>2. The host wants an alcohol-free option. What do you do?</legend><label><input type="radio" name="alcoholfree" value="assume" required> Pick a bottle from the alcohol-free display and explain how to serve it.</label><label><input type="radio" name="alcoholfree" value="check"> Ask about preferences and requirements, then check the label.</label></fieldset>

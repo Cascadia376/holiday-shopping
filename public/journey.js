@@ -42,6 +42,42 @@
   }));
 
   const form = document.getElementById('learning-check');
+  const checkin = document.getElementById('completion-checkin');
+  const checkinResult = document.querySelector('.checkin-result');
+  const checkinEndpoint = window.LAST_STOP_CHECKIN_ENDPOINT || '';
+  let checkinPayload = null;
+  if (checkin && checkinResult) {
+    checkin.addEventListener('submit', async event => {
+      event.preventDefault();
+      const values = new FormData(checkin);
+      const payload = {
+        completedAt: new Date().toISOString(),
+        name: String(values.get('name') || '').trim(),
+        email: String(values.get('email') || '').trim().toLowerCase(),
+        store: String(values.get('store') || '').trim(),
+        guideVersion: '2026-11-30',
+        completionStatus: 'started',
+        source: 'the-last-stop',
+      };
+      if (!checkinEndpoint) {
+        checkinResult.textContent = 'The check-in form is ready. Reporting will activate when the Google Sheets connection is switched on.';
+        return;
+      }
+      const button = checkin.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        const response = await fetch(checkinEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+        checkinResult.textContent = 'Check-in saved. Now complete the three-question practice.';
+        payload.completionStatus = 'checked-in';
+        checkinPayload = payload;
+      } catch (error) {
+        checkinResult.textContent = 'We could not save the check-in. Please try again or tell your manager.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
   const result = document.querySelector('.check-result');
   const questions = [
     ['gift', 'ask', 'Start with the recipient, their preferences, and the guest’s spending range.'],
@@ -60,6 +96,15 @@
       list.append(item);
     });
     result.append(list);
+    if (score === questions.length && checkinEndpoint && checkinPayload) {
+      fetch(checkinEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...checkinPayload, completedAt: new Date().toISOString(), completionStatus: 'complete' }),
+      }).then(response => {
+        if (response.ok) checkinResult.textContent = 'Completion recorded. You are ready for the floor.';
+      }).catch(() => {});
+    }
   });
   form.addEventListener('change', () => result.replaceChildren());
 })();
