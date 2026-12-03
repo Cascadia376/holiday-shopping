@@ -164,13 +164,23 @@
 .value-up-steps { display:grid; gap:12px; margin:22px 0; padding-left:24px; }
 .value-up-steps li { padding-left:6px; font-size:16px; line-height:1.55; }
 .value-examples .value-up-note {
-  max-width: none;
-  margin: 0 0 20px;
-  padding: 14px 18px;
-  border-left: 4px solid var(--blue);
-  background: #eef2e6;
-  color: var(--ink);
-  font: 1rem/1.55 Arial, sans-serif;
+  position: relative;
+  max-width: 58ch;
+  margin: 0 0 26px;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: #183d32;
+  color: #fffdf7;
+  font: 1.15rem/1.45 Georgia, serif;
+}
+.value-up-note::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 100%;
+  border: 10px solid transparent;
+  border-top-color: #183d32;
+  border-left: 0;
 }
 @media (max-width:600px) {
  .value-up-card { padding:22px 20px; }
